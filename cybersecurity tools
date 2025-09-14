@@ -1,0 +1,38 @@
+#!/bin/bash
+
+echo " Updating system..."
+sudo pacman -Syu --noconfirm
+          
+
+echo " Installing cybersecurity tools..."
+yay -S --noconfirm \
+  wireshark-qt \
+  nmap \
+  metasploit \
+  sqlmap \
+  burpsuite \
+  john \
+  hashcat \
+  aircrack-ng \
+  gobuster \
+  whois \
+  dnsenum \
+  hydra \
+  binwalk \
+  netcat \
+  nikto \
+  tcpdump \
+  openvpn
+
+echo " Enabling firewall..."
+sudo pacman -S ufw --noconfirm
+sudo systemctl enable ufw
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+sudo ufw enable
+
+echo " Basic hardening tweaks..."
+sudo sysctl -w net.ipv4.conf.all.rp_filter=1
+echo "net.ipv4.conf.all.rp_filter = 1" | sudo tee -a /etc/sysctl.d/99-sysctl.conf
+
+echo " Setup complete! Reboot recommended."
